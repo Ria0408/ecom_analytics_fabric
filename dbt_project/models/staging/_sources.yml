@@ -1,0 +1,13 @@
+version: 2
+
+sources:
+  - name: bronze
+    description: Raw Delta tables loaded by nb_bronze_ingest (all columns are strings).
+    database: lh_ecom_bronze_silver
+    schema: dbo
+    tables:
+      - name: bronze_orders
+      - name: bronze_order_items
+      - name: bronze_customers
+      - name: bronze_products
+      - name: bronze_refunds

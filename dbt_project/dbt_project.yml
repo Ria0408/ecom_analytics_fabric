@@ -1,0 +1,21 @@
+name: fabric_ecom
+version: "1.0.0"
+profile: fabric_ecom
+model-paths: ["models"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  usd_to_inr: 83.0     # same rate the data generator uses to price USD orders
+
+models:
+  fabric_ecom:
+    staging:
+      +schema: silver
+      +materialized: incremental
+    intermediate:
+      +schema: silver
+      +materialized: table
+    marts:
+      +schema: gold
+      +materialized: table

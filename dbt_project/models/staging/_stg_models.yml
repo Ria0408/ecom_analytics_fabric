@@ -1,0 +1,36 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: One row per order (latest version).
+    columns:
+      - name: order_id
+        tests: [unique, not_null]
+      - name: customer_id
+        tests: [not_null]
+
+  - name: stg_order_items
+    description: One row per order line item.
+    columns:
+      - name: order_item_id
+        tests: [unique, not_null]
+      - name: order_id
+        tests: [not_null]
+
+  - name: stg_customers
+    description: One row per customer version (history kept for SCD2).
+    columns:
+      - name: customer_id
+        tests: [not_null]
+
+  - name: stg_products
+    description: One row per product version (history kept for SCD2).
+    columns:
+      - name: product_id
+        tests: [not_null]
+
+  - name: stg_refunds
+    description: One row per refund (latest version).
+    columns:
+      - name: refund_id
+        tests: [unique, not_null]

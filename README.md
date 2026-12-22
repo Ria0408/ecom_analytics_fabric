@@ -153,7 +153,16 @@ Requires ODBC Driver 18 for SQL Server and a `~/.dbt/profiles.yml` pointing at t
 
 ## Orchestration
 
-> **Status:** *(update this section when finished)* The ingestion notebook is parameterised (`BATCH_DATE`) so a Fabric Data Factory pipeline can pass a run date into it, followed by a dbt job activity running `dbt build`.
+A Fabric Data Factory pipeline (`p1_ecom_daily`) processes one day end to end. It takes a `Run_date` parameter and runs two activities in order:
+
+1. **Ingest Bronze**: runs the `nb_bronze_ingest` notebook with `BATCH_DATE = Run_date`, loading that day's raw files into the Bronze Delta tables.
+2. **dbt build**: runs only if ingestion succeeded. It starts the Fabric dbt job (`dbt_ecom1`), which builds all 10 models and runs all 30 tests.
+
+If ingestion fails (for example, the day's files are missing), the dbt step is not started, so missing or broken input never reaches Silver or Gold.
+
+![Successful pipeline run](pipeline_docs/pipeline_run.png)
+
+![Failed ingestion stops the pipeline before dbt](pipeline_docs/pipeline_failure.png)
 
 ---
 
